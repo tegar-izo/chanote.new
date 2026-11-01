@@ -1,28 +1,44 @@
 :root {
-  /* === Colors === */
-  --color-primary: #2e7d32;
-  --color-primary-dark: #003100;
-  --color-primary-light: #ccffcc;
-  --color-text: #444;
-  --color-surface: #ffffff;
-  --color-surface-alt: whitesmoke;
-  --color-border: rgba(0, 0, 0, 0.25);
+  /* === Colors (inspired by tegar-izo.github.io) === */
+  --bg-dark: #07150c;
+  --bg-dark-rgb: 7, 21, 12;
+  --bg-dot: #12311c;
+  --primary: #2ecc71;
+  --primary-rgb: 46, 204, 113;
+  --primary-dark: #1f9c55;
+  --primary-light: rgba(46, 204, 113, 0.16);
+
+  --text-light: #e8f5e9;
+  --text-muted: #a5d6a7;
+  --text: #e8f5e9;
+
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-text: var(--text);
+  --color-surface: rgba(13, 36, 23, 0.7);
+  --color-surface-alt: rgba(13, 36, 23, 0.6);
+  --color-border: rgba(255, 255, 255, 0.08);
 
   /* === Mood === */
-  --color-mood-sedih-bg: #ffcccc;
-  --color-mood-sedih-fg: #cc0000;
-  --color-mood-biasa-bg: #e0e0e0;
-  --color-mood-biasa-fg: #333;
+  --color-mood-sedih-bg: rgba(255, 107, 107, 0.18);
+  --color-mood-sedih-fg: #ff8a80;
+  --color-mood-biasa-bg: rgba(255, 255, 255, 0.08);
+  --color-mood-biasa-fg: #c8e6c9;
+  --color-mood-senang-bg: rgba(46, 204, 113, 0.18);
+  --color-mood-senang-fg: #2ecc71;
 
   /* === Danger === */
-  --color-danger-bg: #ffb4ab;
-  --color-danger-fg: #690005;
+  --color-danger-bg: rgba(255, 107, 107, 0.18);
+  --color-danger-fg: #ff8a80;
 
   /* === Radius === */
-  --radius-sm: 16px;
+  --radius-sm: 20px;
   --radius-lg: 30px;
-  --radius-pill: 99px;
+  --radius-pill: 999px;
+  --border-radius: 45px;
 
   /* === Shadow === */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --blur-card: 10px;
 }

@@ -1,38 +1,91 @@
 # ChaNote
 
-This template should help get you started developing with Vue 3 in Vite.
+Aplikasi jurnal harian sederhana yang berjalan di browser. Tulis catatan hari ini, simpan mood, dan lihat kembali arsip jurnal lama. Semua data disimpan di perangkat Anda.
 
-## Recommended IDE Setup
+## Fitur
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Tulis jurnal harian dengan pilihan mood: Senang, Biasa, Sedih.
+- Baris pertama jurnal otomatis jadi judul di arsip.
+- Arsip jurnal dengan pratinjau dan modal detail.
+- Tambah refleksi pada jurnal hari sebelumnya, lengkap dengan tag.
+- Jurnal hari ini tidak bisa direfleksikan sampai hari berikutnya.
+- Export dan import data dalam format JSON.
+- Hapus semua data jika diperlukan.
+- Bisa dipasang sebagai aplikasi (PWA) dan dipakai offline.
 
-## Recommended Browser Setup
+## Teknologi
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Vue 3
+- Vite
+- vite-plugin-pwa
+- Penyimpanan: `localStorage`
 
-## Customize configuration
+## Menjalankan di komputer
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Pastikan Node.js versi 22 atau lebih baru sudah terpasang.
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+Buka alamat yang ditampilkan di terminal (biasanya `http://localhost:5173`).
+
+## Skrip yang tersedia
+
+| Skrip | Kegunaan |
+| --- | --- |
+| `npm run dev` | Menjalankan server pengembangan |
+| `npm run build` | Membuat build produksi |
+| `npm run preview` | Menjalankan hasil build secara lokal |
+| `npm run format` | Merapikan kode di folder `src/` |
+
+## Build produksi
 
 ```sh
 npm run build
 ```
+
+Hasil build ada di folder `dist/`. Folder ini tidak perlu dimasukkan ke repository.
+
+## PWA
+
+Setelah build, aplikasi menyertakan manifest dan service worker. Saat dibuka lewat HTTPS, browser akan menawarkan pemasangan aplikasi. Data tetap tersimpan di perangkat.
+
+Untuk uji lokal:
+
+```sh
+npm run build
+npm run preview
+```
+
+## Data dan backup
+
+Data jurnal disimpan di `localStorage` dengan kunci `daily_journals`. Karena disimpan di browser, data bisa hilang jika cache dibersihkan.
+
+Gunakan fitur Export di halaman Pengaturan untuk menyimpan backup JSON. Untuk memulihkan, gunakan Import.
+
+## Struktur proyek
+
+```
+src/
+  App.vue
+  main.js
+  assets/
+  components/
+    HomeTab.vue
+    ArchiveTab.vue
+    SettingsTab.vue
+    NavBottom.vue
+    modalArchive.vue
+  utils/
+    journalStore.js
+public/
+  icon.svg
+  icons/
+```
+
+## Catatan
+
+- Aplikasi ini bersifat pribadi dan tidak memerlukan akun atau server.
+- Jika Anda menambah fitur baru, jaga agar tetap sederhana dan mudah dipakai di ponsel.

@@ -29,6 +29,12 @@ export default defineConfig({
         scope: './',
         icons: [
           {
+            src: 'icon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
+            purpose: 'any maskable',
+          },
+          {
             src: 'icons/icon-192.jpg',
             sizes: '192x192',
             type: 'image/jpeg',
